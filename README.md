@@ -22,3 +22,8 @@ Every push to `main` runs the `Build release` workflow, which builds the driver 
 
 The script and workflow in this repository are licensed under the Apache License 2.0 (see `LICENSE`). The driver that the script downloads and builds is third-party software with its own licence; see its repository.
 
+## Maintenance
+
+Kept for the EV3 work of Source Academy (`ev3-source` carries a configuration for the same driver): these are the instructions for the Wi-Fi chip on EV3 devices running ev3dev.
+
+Maintained by the organisation owners of Source Academy. Who works on Source Academy: <https://sourceacademy.org/contributors>. To report a problem, open an issue in this repository.
