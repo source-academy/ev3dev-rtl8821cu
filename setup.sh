@@ -11,7 +11,9 @@ apt-get install -y software-properties-common
 apt-add-repository ppa:ev3dev/tools
 apt-get install -y wget git build-essential ncurses-dev fakeroot bc u-boot-tools lzop flex bison libssl-dev gcc-arm-linux-gnueabihf gcc-arm-linux-gnueabi
 
-wget https://releases.linaro.org/components/toolchain/binaries/6.4-2018.05/arm-linux-gnueabihf/gcc-linaro-6.4.1-2018.05-x86_64_arm-linux-gnueabihf.tar.xz
+# Arm hosts the legacy Linaro toolchains. The checksum stops a web page served in place of the file.
+wget https://developer.arm.com/-/cdn-downloads/permalink/legacy-linaro-gnu-toolchains/6.4-2018.05/gcc-linaro-6.4.1-2018.05-x86_64_arm-linux-gnueabihf.tar.xz
+echo "5594e51e45913e50e5d67f2445c639d4fb6d91ff7d6f3bf2267cb961d99ffa89  gcc-linaro-6.4.1-2018.05-x86_64_arm-linux-gnueabihf.tar.xz" | sha256sum --check
 tar xf gcc-linaro-6.4.1-2018.05-x86_64_arm-linux-gnueabihf.tar.xz
 mv gcc-linaro-6.4.1-2018.05-x86_64_arm-linux-gnueabihf "$GNU_PATH/gcc-linaro-arm-linux-gnueabihf-6.4"
 
