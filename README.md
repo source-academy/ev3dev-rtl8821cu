@@ -2,6 +2,8 @@
 
 Instructions and a build script for getting the RTL8821CU Wi-Fi chip working on LEGO MINDSTORMS EV3 devices running [ev3dev](https://www.ev3dev.org/) (the `ev3dev-stretch` kernel, version 4.14).
 
+Documentation: <https://docs.sourceacademy.org>.
+
 ## What `setup.sh` does
 
 1. Installs the build dependencies and the ARM cross-compiler (Linaro GCC 6.4).
