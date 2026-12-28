@@ -13,16 +13,30 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
       - name: Build drivers
         run: sudo --preserve-env=WORKDIR ./setup.sh
+      # action-gh-release does not move an existing tag, so the rolling release is recreated.
+      - name: Remove the previous release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: latest-${{ github.ref_name }}
+        run: |
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            gh release delete "$TAG" --repo "$GITHUB_REPOSITORY" --yes
+          fi
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" > /dev/null 2>&1; then
+            gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/tags/$TAG"
+          fi
       - name: Create release
-        uses: marvinpinto/action-automatic-releases@latest
+        uses: softprops/action-gh-release@v3
         with:
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          automatic_release_tag: latest-${{ github.ref_name }}
+          tag_name: latest-${{ github.ref_name }}
+          target_commitish: ${{ github.sha }}
           prerelease: ${{ github.ref_name == 'main' }}
-          title: Latest commit on ${{ github.ref_name }}
+          name: Latest commit on ${{ github.ref_name }}
+          body: Built from ${{ github.sha }}.
+          fail_on_unmatched_files: true
           files: |
             ${{ env.WORKDIR }}/rtl8821cu/8821cu.conf
             ${{ env.WORKDIR }}/rtl8821cu/8821cu.ko
